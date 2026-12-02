@@ -292,7 +292,7 @@
         .hero-stats {
             position: relative;
             display: grid;
-            grid-template-columns: repeat(3,1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.5rem;
             border-top: 1px solid rgba(255,255,255,.1);
             padding-top: 1.5rem;
@@ -645,7 +645,7 @@
 
         .viaero-kpis {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1px;
             background: rgba(255,255,255,.1);
             border: 1px solid rgba(255,255,255,.1);
@@ -654,7 +654,7 @@
 
         @media (min-width:640px) {
             .viaero-kpis {
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
         }
 
@@ -878,6 +878,13 @@
             display: flex;
             flex-direction: column;
             gap: 4.5rem;
+            min-width: 0;
+        }
+
+        .skills-tier,
+        .skill-group {
+            min-width: 0;
+            width: 100%;
         }
 
         .skills-tier-head {
@@ -931,14 +938,17 @@
 
         .skill-grid {
             display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 1px;
+            width: 100%;
+            min-width: 0;
             background: rgba(255,255,255,.1);
             border: 1px solid rgba(255,255,255,.1);
         }
 
         @media (min-width:640px) {
             .skill-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -949,6 +959,8 @@
             position: relative;
             cursor: pointer;
             outline: none;
+            min-width: 0;
+            overflow: hidden;
         }
 
             .skill-item:hover,
@@ -964,7 +976,9 @@
                 display: flex;
                 align-items: flex-start;
                 justify-content: space-between;
-                gap: .75rem;
+                flex-wrap: wrap;
+                gap: .5rem .75rem;
+                min-width: 0;
             }
 
             .skill-item .name {
@@ -972,6 +986,8 @@
                 font-weight: 500;
                 font-size: .92rem;
                 line-height: 1.35;
+                min-width: 0;
+                flex: 1 1 10rem;
             }
 
             .skill-item .top-right {
@@ -1030,6 +1046,8 @@
                 }
 
             .skill-item .proof {
+                display: block;
+                max-width: 100%;
                 color: rgba(237,237,237,.72);
                 font-size: .74rem;
                 line-height: 1.55;
@@ -1576,16 +1594,139 @@
                 <h3>Product Manager</h3>
                 <div class="org">Viaero Wireless · Fort Morgan, CO · Dec 2022 – May 2025</div>
                 <div class="divider"></div>
-                <div class="evol-label mono-label">Impact Summary</div>
-                <p class="evol">Led end-to-end B2B and B2C product strategy, customer discovery, and cross-functional execution across telecom, broadband, and IoT portfolios, turning fragmented processes into high-performing digital experiences.</p>
-                <div class="evol-label mono-label">Key Achievements</div>
-                <ul class="evol">
-                    <li>Reconciled two conflicting team workflows into a single inventory tool, cutting anomalies by 60% and lifting on-time delivery 20%.</li>
-                    <li>Revived an abandoned eCommerce platform through a vendor build to launch, then fixed checkout friction, driving a 15% conversion increase.</li>
-                    <li>Uncovered a $500K net-new revenue segment through market modeling and diagnosed a hidden churn pattern.</li>
-                    <li>Built the dashboards and playbooks giving sales, marketing, and leadership a shared source of truth.</li>
-                    <li>Drove a co-selling partnership and evaluated new VoIP architecture and fraud-prevention identity partnerships.</li>
-                </ul>
+
+                <div class="viaero-kpis">
+                    <div class="viaero-kpi">
+                        <div class="vk-val">43% → 55%</div>
+                        <div class="vk-lbl">Port Retention (4 Mo)</div>
+                    </div>
+                    <div class="viaero-kpi">
+                        <div class="vk-val">85% → 70%</div>
+                        <div class="vk-lbl">Checkout Abandonment</div>
+                    </div>
+                    <div class="viaero-kpi">
+                        <div class="vk-val">~60% ↓</div>
+                        <div class="vk-lbl">Lost Inventory Requests</div>
+                    </div>
+                    <div class="viaero-kpi">
+                        <div class="vk-val">$500K</div>
+                        <div class="vk-lbl">Modeled IoT ARR</div>
+                    </div>
+                </div>
+
+                <div class="viaero-tabs" role="tablist" aria-label="Viaero Wireless Initiatives">
+                    <button type="button" class="viaero-tab active" role="tab" aria-selected="true" data-vtab="overview">Overview</button>
+                    <button type="button" class="viaero-tab" role="tab" aria-selected="false" data-vtab="ecommerce">eCommerce</button>
+                    <button type="button" class="viaero-tab" role="tab" aria-selected="false" data-vtab="inventory">Inventory Tool</button>
+                    <button type="button" class="viaero-tab" role="tab" aria-selected="false" data-vtab="iot">IoT &amp; ROI</button>
+                    <button type="button" class="viaero-tab" role="tab" aria-selected="false" data-vtab="bi">BI &amp; Churn</button>
+                    <button type="button" class="viaero-tab" role="tab" aria-selected="false" data-vtab="telecom">Telecom &amp; Ops</button>
+                </div>
+
+                <div class="viaero-panel active" data-vpanel="overview" role="tabpanel">
+                    <div class="evol-label mono-label">Impact Summary</div>
+                    <p class="evol">Owned end-to-end B2B and B2C product strategy, customer discovery, and cross-functional execution across broadband, IP, VoIP, eCommerce, IoT, and fiber initiatives—turning disconnected operations and abandoned digital assets into measurable growth.</p>
+                    <div class="evol-label mono-label">Core Outcomes (Select tabs above for full deep dives)</div>
+                    <ul class="evol">
+                        <li><strong>eCommerce Rebuild &amp; Funnel Fix:</strong> Led a ~12-month rebuild from an abandoned storefront to launch; cut checkout abandonment 15 points (85% → 70%) via a 3-week A/B test, while port-in/port-out retention lifted 43% → ~55% over 4 months.</li>
+                        <li><strong>QuickBase Inventory System:</strong> Unified conflicting workflows across 4 teams into one tool serving 100+ users (up to 113 peak daily requests), cutting lost-inventory complaints ~60% and lifting on-time delivery 20%.</li>
+                        <li><strong>IoT Fleet-Tracking ROI Model:</strong> Modeled 3 external vendors across 3 fleet sizes and lease vs. pay-to-ownership contracts, surfacing a $500K ARR opportunity.</li>
+                        <li><strong>Executive BI &amp; Churn Diagnosis:</strong> Built automated warehouse → VBA → QuickBase dashboards for leadership and uncovered a 17% churn spike in months 30–32 of 36-month family contracts (vs. &lt;1.5% baseline).</li>
+                        <li><strong>Telecom, Fiber &amp; Partnerships:</strong> Scaled VoIP TAM by 18%, supported an 80/20 AnyWhere Cams co-selling bundle, co-led 100% route migration to VertiGIS m4, and supported Zinier/IDI Billing, Metaswitch, ClearSky SNA, and K-12 E-Rate.</li>
+                    </ul>
+                </div>
+
+                <div class="viaero-panel" data-vpanel="ecommerce" role="tabpanel">
+                    <div class="evol-label mono-label">eCommerce Platform Rebuild &amp; Checkout Optimization</div>
+                    <p class="vp-context">Customer complaints and disconnected HubSpot campaigns exposed a gap in online presence. I uncovered an incomplete, abandoned storefront, expanded its baseline features, and partnered with the Head of Marketing on a new-site roadmap that secured an external development vendor (~2 months discovery + ~10 months partnered build).</p>
+                    <ul class="evol">
+                        <li><strong>Agile Delivery &amp; UAT Ownership:</strong> Owned internal coordination, co-authored technical PRDs and user stories, and led UAT verification—documenting acceptance criteria validation directly back to the vendor engineering team.</li>
+                        <li><strong>Post-Launch Front-End Management:</strong> Took over in-house management of page content, new page wireframes with marketing design, SKU provisioning, and promotional launches.</li>
+                        <li><strong>Checkout Abandonment Turnaround (85% → 70%):</strong> Post-launch funnel analysis revealed abandonment spiked to ~85% (up from ~80%). Diagnosed two root causes—overall checkout length and a mid-process hard credit check—and ran a 3-week A/B test on a redesigned flow, driving abandonment down to 70% over 2 months.</li>
+                        <li><strong>Two Distinct Retention Lifts:</strong> Customer port-in/port-out retention climbed from 43% to ~55% over the first 4 months post-launch; separately, marketing reported a net 27% increase across social media retention (ad watch time, skip rates) and engagement, with CTR rising ~55% → 69% over 7 months and +23,000 (~15%) monthly impressions in the first 3 months.</li>
+                    </ul>
+                    <div class="vp-meta">
+                        <span class="vp-chip">~12-Mo Rebuild</span>
+                        <span class="vp-chip">Agile PRDs &amp; UAT</span>
+                        <span class="vp-chip">3-Wk A/B Test</span>
+                        <span class="vp-chip">HubSpot</span>
+                        <span class="vp-chip">30 New Lines/Wk Q1</span>
+                    </div>
+                </div>
+
+                <div class="viaero-panel" data-vpanel="inventory" role="tabpanel">
+                    <div class="evol-label mono-label">Cross-Functional QuickBase Inventory Request Tool</div>
+                    <p class="vp-context">Inventory requests were handled via a biweekly emailed form across sales, marketing, and commercial teams, causing chronic lost requests. After learning QuickBase, I proposed and won approval for a centralized tracking system.</p>
+                    <ul class="evol">
+                        <li><strong>Reconciling Conflicting Workflows:</strong> Interviewed 6 stakeholders across 4 teams, starting with supply chain (field definitions, authorization provisions, release permissions) and then sales, marketing, and retail store teams—to align requestee and requester needs.</li>
+                        <li><strong>Architecture &amp; Pre-Build Validation:</strong> Partnered with the process engineer to map the unified system flow and data pipelines in Lucidchart, reviewing and validating every edge case with stakeholders before writing a line of logic.</li>
+                        <li><strong>Iterative Delivery (3-Mo Build + 1-Mo QA):</strong> Built the QuickBase tool feature-by-feature, running stakeholder showcases after each milestone to confirm functionality while continuously grooming the backlog.</li>
+                        <li><strong>Production Scale &amp; Impact:</strong> Adopted by 100+ end users across 4 teams handling 7 requests/day on average and peaking at 113 requests/day during holiday and promotional seasons—cutting lost-inventory complaints ~60% and improving on-time delivery 20%.</li>
+                    </ul>
+                    <div class="vp-meta">
+                        <span class="vp-chip">QuickBase</span>
+                        <span class="vp-chip">Lucidchart</span>
+                        <span class="vp-chip">6 Stakeholders · 4 Teams</span>
+                        <span class="vp-chip">100+ End Users</span>
+                        <span class="vp-chip">Peak 113 Req/Day</span>
+                    </div>
+                </div>
+
+                <div class="viaero-panel" data-vpanel="iot" role="tabpanel">
+                    <div class="evol-label mono-label">IoT Portfolio Expansion &amp; $500K ARR ROI Model</div>
+                    <p class="vp-context">Market and competitive research surfaced fleet tracking and self-security as major unmet gaps in Viaero's footprint. We prioritized fleet tracking first as a beachhead into dashcams and personal vehicle tracking.</p>
+                    <ul class="evol">
+                        <li><strong>Multi-Vendor Margin Standardization:</strong> Evaluated 3 external hardware/platform partners, AirIQ, OneStepGPS, and Teltonika, building individual ROI models that standardized margins across wholesale-resale (2 vendors) and revenue-share (1 vendor) structures.</li>
+                        <li><strong>Fleet Scaling &amp; Scenario Modeling:</strong> Used Viaero's own fleet as a large-fleet template scaled to 60% (mid-size) and 30% (small), combining automated wholesale price lookups with user-input pricing fields to test tiered pricing and device bundles (e.g., dashcams + wiring harness trackers) against vendor-recommended resale prices.</li>
+                        <li><strong>Lease vs. Pay-to-Ownership (36-Month Contracts):</strong> Modeled a lease option (no upfront device charge; plan covers operating costs; hardware returned for reuse) against pay-to-ownership, where device cost was fully recouped by month 8—turning months 9–36 into projected net revenue.</li>
+                        <li><strong>Revenue Opportunity:</strong> Surfaced an unmapped, scalable market opportunity projected at $500K in Annual Recurring Revenue (ARR) across contract-based subscription plans.</li>
+                    </ul>
+                    <div class="vp-meta">
+                        <span class="vp-chip">Excel ROI Modeling</span>
+                        <span class="vp-chip">AirIQ</span>
+                        <span class="vp-chip">OneStepGPS</span>
+                        <span class="vp-chip">Teltonika</span>
+                        <span class="vp-chip">Month-8 Payback</span>
+                    </div>
+                </div>
+
+                <div class="viaero-panel" data-vpanel="bi" role="tabpanel">
+                    <div class="evol-label mono-label">Executive BI Dashboards, Churn Diagnosis &amp; Enablement</div>
+                    <p class="vp-context">Partnered with the data team to automate scripted pulls from data warehouses, cleaning files with Excel VBA scripts before loading into QuickBase for visualizations—supplemented by Excel pivot charts for ad-hoc executive snapshots.</p>
+                    <ul class="evol">
+                        <li><strong>2 Monthly Executive Dashboards:</strong> Delivered recurring reporting for the VP of Sales and Head of Marketing: (1) Sales &amp; Revenue by state, product line (VoIP, IoT, Broadband), and account type (Business, Consumer, Government, Enterprise) with YoY trends; (2) Port-In/Port-Out retention tracker showing YTD trends and port-out reasons.</li>
+                        <li><strong>36-Month Contract Churn Diagnosis:</strong> Uncovered a ~17% churn spike across months 30–32 of 36-month contracts (6%, 6%, 5% vs. &lt;1.5% in other months). Root cause: competitor buyout incentives plus missing retention perks and loyalty programs, concentrated in family groups where a child switched providers and pulled parents over.</li>
+                        <li><strong>Campaign Analytics &amp; Data Hygiene:</strong> Used Google Analytics and Facebook Event Manager for marketing campaign segment analysis and owned import/export data hygiene.</li>
+                        <li><strong>Enablement &amp; Executive Cadence:</strong> Built a centralized SharePoint product and compliance repository (onboarding manuals, FAQs, GTM playbooks) and co-authored quarterly product update decks for the CEO and department heads.</li>
+                    </ul>
+                    <div class="vp-meta">
+                        <span class="vp-chip">Excel VBA</span>
+                        <span class="vp-chip">QuickBase BI</span>
+                        <span class="vp-chip">Google Analytics</span>
+                        <span class="vp-chip">FB Event Manager</span>
+                        <span class="vp-chip">SharePoint</span>
+                    </div>
+                </div>
+
+                <div class="viaero-panel" data-vpanel="telecom" role="tabpanel">
+                    <div class="evol-label mono-label">Partnerships, Telecom Ecosystems &amp; Field Infrastructure</div>
+                    <p class="vp-context">Extended product ownership across strategic partnerships, voice/identity architecture, field operations software, fiber route migration, and public-sector compliance.</p>
+                    <ul class="evol">
+                        <li><strong>AnyWhere Cams Co-Selling Partnership:</strong> Coordinated cross-functional execution and documentation to bundle a third-party camera product into Viaero's broadband portfolio company-wide under a channel-driven 80/20 revenue split (80% to whichever party signed up the customer).</li>
+                        <li><strong>VoIP Expansion (+18% TAM) &amp; Metaswitch:</strong> Expanded unified voice portfolio and regulatory strategy to grow TAM footprint 18%; embedded with the VoIP team to learn Metaswitch provisioning architecture and assess technical feasibility for roadmap decisions.</li>
+                        <li><strong>ClearSky Silent Network Authentication (SNA):</strong> Contributed to the formal business case evaluating carrier-based identity verification for fraud prevention and frictionless login.</li>
+                        <li><strong>Zinier FSM &amp; IDI Billing Pipelines:</strong> Gathered work-order and ticketing requirements from tower technicians, field supervisors, and fleet managers for Zinier, and helped design IDI Billing Solutions (BSS/OSS) and QuickBase data pipelines.</li>
+                        <li><strong>Fiber Expansion (VertiGIS m4) &amp; E-Rate:</strong> Co-led fiber division data migration onto VertiGIS m4 (100% of historic &amp; planned routes through 2028 migrated; ~75% of equipment templates built), and supported K-12 E-Rate pricing, bid responses, and compliance with sales and legal.</li>
+                    </ul>
+                    <div class="vp-meta">
+                        <span class="vp-chip">AnyWhere Cams (80/20)</span>
+                        <span class="vp-chip">Metaswitch VoIP</span>
+                        <span class="vp-chip">ClearSky SNA</span>
+                        <span class="vp-chip">Zinier &amp; IDI Billing</span>
+                        <span class="vp-chip">VertiGIS m4</span>
+                        <span class="vp-chip">E-Rate</span>
+                    </div>
+                </div>
             </article>
 
             <article class="journey-card">
@@ -2345,12 +2486,12 @@
             </div>
 
             <div class="achievements-grid">
-                <div class="achievement"><span class="icon">↑</span><span class="text">27% lift in customer retention through discovery-driven product strategy at Viaero Wireless</span></div>
-                <div class="achievement"><span class="icon">↓</span><span class="text">60% reduction in inventory anomalies and 20% increase in on-time delivery via a cross-functional tool</span></div>
-                <div class="achievement"><span class="icon">$</span><span class="text">$500K net-new recurring revenue opportunity discovered through market and competitive analysis</span></div>
-                <div class="achievement"><span class="icon">↑</span><span class="text">15% conversion increase from checkout flow redesign and usability improvements</span></div>
-                <div class="achievement"><span class="icon">↓</span><span class="text">20% reduction in manual reporting workload through process automation at Heineken</span></div>
-                <div class="achievement"><span class="icon">✓</span><span class="text">601 provider records loaded with zero data-integrity errors across 6 automated API searches</span></div>
+                <div class="achievement"><span class="icon">↑</span><span class="text">Port-in/port-out customer retention lifted from 43% to ~55% over 4 months post-eCommerce rebuild (alongside a 27% net social retention/engagement lift)</span></div>
+                <div class="achievement"><span class="icon">↓</span><span class="text">~60% reduction in lost-inventory complaints and 20% lift in on-time delivery across 100+ users on 4 teams</span></div>
+                <div class="achievement"><span class="icon">$</span><span class="text">$500K Annual Recurring Revenue (ARR) IoT fleet-tracking opportunity modeled across 3 vendors and 36-month contract structures</span></div>
+                <div class="achievement"><span class="icon">↓</span><span class="text">15-percentage-point drop in checkout abandonment (85% → 70%) via a 3-week A/B-tested flow redesign</span></div>
+                <div class="achievement"><span class="icon">↓</span><span class="text">20% reduction in manual reporting workload and 3 hours/week saved for leadership through automation at Heineken</span></div>
+                <div class="achievement"><span class="icon">✓</span><span class="text">603 validated Colorado providers normalized in SQL Server 2025 with 14 regulatory rules, surfacing a 48.4% staleness risk</span></div>
             </div>
         </div>
     </section>
@@ -2417,16 +2558,16 @@
 // Nav scroll state
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', function() {
-                  nav.classList.toggle('scrolled', window.scrollY > 40);
+                          nav.classList.toggle('scrolled', window.scrollY > 40);
 });
 
 // Hero parallax
 const heroTitle = document.getElementById('heroTitle');
 window.addEventListener('mousemove', function(e) {
-                  var w = window.innerWidth, h = window.innerHeight;
-                  var x = (e.clientX / w - 0.5) * -30;
-                  var y = (e.clientY / h - 0.5) * -20;
-                  heroTitle.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+                          var w = window.innerWidth, h = window.innerHeight;
+                          var x = (e.clientX / w - 0.5) * -30;
+                          var y = (e.clientY / h - 0.5) * -20;
+                          heroTitle.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
 });
 
 // Journey carousel
@@ -2438,62 +2579,62 @@ var count = document.getElementById('journeyCount');
 var active = 0;
 
 cards.forEach(function(card, index) {
-                  if (card.querySelector('h3') && card.querySelector('h3').textContent.trim() === 'Product Manager') {
-                    active = index;
-                  }
+                          if (card.querySelector('h3') && card.querySelector('h3').textContent.trim() === 'Product Manager') {
+                            active = index;
+                          }
 });
 
 var seenYears = [];
 cards.forEach(function(card) {
-                  var year = card.querySelector('.year').textContent;
-                  if (seenYears.indexOf(year) === -1) seenYears.push(year);
+                          var year = card.querySelector('.year').textContent;
+                          if (seenYears.indexOf(year) === -1) seenYears.push(year);
 });
 seenYears.sort(function(a, b) { return Number(b) - Number(a); });
 seenYears.forEach(function(year) {
-                  var btn = document.createElement('button');
-                  btn.textContent = year;
-                  btn.addEventListener('click', function() {
-                    for (var i = 0; i < cards.length; i++) {
-                      if (cards[i].querySelector('.year').textContent === year) {
-                        scrollToIndex(i);
-                        break;
-                      }
-                    }
-                  });
-                  anchors.appendChild(btn);
+                          var btn = document.createElement('button');
+                          btn.textContent = year;
+                          btn.addEventListener('click', function() {
+                            for (var i = 0; i < cards.length; i++) {
+                              if (cards[i].querySelector('.year').textContent === year) {
+                                scrollToIndex(i);
+                                break;
+                              }
+                            }
+                          });
+                          anchors.appendChild(btn);
 });
 
 function scrollToIndex(i) {
-                  active = Math.max(0, Math.min(cards.length - 1, i));
-                  scrollToCard(cards[active], 'smooth');
-                  updateActive();
+                          active = Math.max(0, Math.min(cards.length - 1, i));
+                          scrollToCard(cards[active], 'smooth');
+                          updateActive();
 }
 
 function scrollToCard(card, behavior) {
-                  var scrollerLeft = scroller.getBoundingClientRect().left;
-                  var cardLeft = card.getBoundingClientRect().left - scrollerLeft + scroller.scrollLeft;
-                  var left = cardLeft - (scroller.clientWidth - card.clientWidth) / 2;
-                  scroller.scrollTo({ left: left, behavior: behavior });
+                          var scrollerLeft = scroller.getBoundingClientRect().left;
+                          var cardLeft = card.getBoundingClientRect().left - scrollerLeft + scroller.scrollLeft;
+                          var left = cardLeft - (scroller.clientWidth - card.clientWidth) / 2;
+                          scroller.scrollTo({ left: left, behavior: behavior });
 }
 
 function updateActive() {
-                  cards.forEach(function(c, i) { c.classList.toggle('active', i === active); });
-                  var anchorsBtns = anchors.querySelectorAll('button');
-                  var activeYear = cards[active].querySelector('.year').textContent;
-                  anchorsBtns.forEach(function(b, i) { b.classList.toggle('active', seenYears[i] === activeYear); });
-                  progressBar.style.width = (((active + 1) / cards.length) * 100) + '%';
-                  count.textContent = String(active + 1).padStart(2, '0') + '/' + String(cards.length).padStart(2, '0');
+                          cards.forEach(function(c, i) { c.classList.toggle('active', i === active); });
+                          var anchorsBtns = anchors.querySelectorAll('button');
+                          var activeYear = cards[active].querySelector('.year').textContent;
+                          anchorsBtns.forEach(function(b, i) { b.classList.toggle('active', seenYears[i] === activeYear); });
+                          progressBar.style.width = (((active + 1) / cards.length) * 100) + '%';
+                          count.textContent = String(active + 1).padStart(2, '0') + '/' + String(cards.length).padStart(2, '0');
 }
 
 scroller.addEventListener('scroll', function() {
-                  var center = scroller.scrollLeft + scroller.clientWidth / 2;
-                  var closest = 0, min = Infinity;
-                  cards.forEach(function(c, i) {
-                    var mid = c.offsetLeft + c.offsetWidth / 2;
-                    var d = Math.abs(mid - center);
-                    if (d < min) { min = d; closest = i; }
-                  });
-                  if (closest !== active) { active = closest; updateActive(); }
+                          var center = scroller.scrollLeft + scroller.clientWidth / 2;
+                          var closest = 0, min = Infinity;
+                          cards.forEach(function(c, i) {
+                            var mid = c.offsetLeft + c.offsetWidth / 2;
+                            var d = Math.abs(mid - center);
+                            if (d < min) { min = d; closest = i; }
+                          });
+                          if (closest !== active) { active = closest; updateActive(); }
 });
 
 document.getElementById('prevBtn').addEventListener('click', function() { scrollToIndex(active - 1); });
@@ -2502,55 +2643,55 @@ updateActive();
 scrollToCard(cards[active], 'auto');
 
 document.querySelectorAll('.field-note-toggle').forEach(function(toggle) {
-                  toggle.addEventListener('click', function() {
-                    var note = toggle.closest('.field-note');
-                    var isExpanded = note.classList.toggle('active');
-                    toggle.setAttribute('aria-expanded', String(isExpanded));
-                  });
+                          toggle.addEventListener('click', function() {
+                            var note = toggle.closest('.field-note');
+                            var isExpanded = note.classList.toggle('active');
+                            toggle.setAttribute('aria-expanded', String(isExpanded));
+                          });
 });
 
 // Viaero Wireless interactive initiative tabs
 document.querySelectorAll('.viaero-tab').forEach(function(tab) {
-                  tab.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    var target = tab.getAttribute('data-vtab');
-                    var card = tab.closest('.journey-card');
-                    card.querySelectorAll('.viaero-tab').forEach(function(t) {
-                      var isCurrent = t === tab;
-                      t.classList.toggle('active', isCurrent);
-                      t.setAttribute('aria-selected', String(isCurrent));
-                    });
-                    card.querySelectorAll('.viaero-panel').forEach(function(panel) {
-                      panel.classList.toggle('active', panel.getAttribute('data-vpanel') === target);
-                    });
-                  });
+                          tab.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            var target = tab.getAttribute('data-vtab');
+                            var card = tab.closest('.journey-card');
+                            card.querySelectorAll('.viaero-tab').forEach(function(t) {
+                              var isCurrent = t === tab;
+                              t.classList.toggle('active', isCurrent);
+                              t.setAttribute('aria-selected', String(isCurrent));
+                            });
+                            card.querySelectorAll('.viaero-panel').forEach(function(panel) {
+                              panel.classList.toggle('active', panel.getAttribute('data-vpanel') === target);
+                            });
+                          });
 });
 
 // Tap/keyboard toggle for skill proof preview expansion
 document.querySelectorAll('.skill-item').forEach(function(item) {
-                  item.setAttribute('tabindex', '0');
-                  item.setAttribute('role', 'button');
-                  item.setAttribute('aria-expanded', 'false');
-                  function toggleSkill() {
-                    var expanded = item.classList.toggle('active');
-                    item.setAttribute('aria-expanded', String(expanded));
-                  }
-                  item.addEventListener('click', toggleSkill);
-                  item.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      toggleSkill();
-                    }
-                  });
+                          item.setAttribute('tabindex', '0');
+                          item.setAttribute('role', 'button');
+                          item.setAttribute('aria-expanded', 'false');
+                          function toggleSkill() {
+                            var expanded = item.classList.toggle('active');
+                            item.setAttribute('aria-expanded', String(expanded));
+                          }
+                          item.addEventListener('click', toggleSkill);
+                          item.addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              toggleSkill();
+                            }
+                          });
 });
 
 // Mobile tap-to-expand for project cards
 document.querySelectorAll('.project-card').forEach(function(card) {
-                  card.addEventListener('click', function() {
-                    if (window.innerWidth <= 768) {
-                      card.classList.toggle('active');
-                    }
-                  });
+                          card.addEventListener('click', function() {
+                            if (window.innerWidth <= 768) {
+                              card.classList.toggle('active');
+                            }
+                          });
 });
     </script>
 
