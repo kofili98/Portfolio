@@ -293,7 +293,7 @@
             position: relative;
             display: grid;
             grid-template-columns: repeat(3,1fr);
-            gap: 1rem;
+            gap: 1.5rem;
             border-top: 1px solid rgba(255,255,255,.1);
             padding-top: 1.5rem;
             margin-top: 3rem;
@@ -302,20 +302,15 @@
             .hero-stats .val {
                 font-family: var(--font-display);
                 font-weight: 700;
-                font-size: 1.875rem;
+                font-size: clamp(1.35rem, 3.2vw, 2.65rem);
                 color: var(--mercury);
+                line-height: 1.1;
             }
 
-        @media (min-width:768px) {
-            .hero-stats .val {
-                font-size: 3rem;
+            .hero-stats .lbl {
+                color: var(--stone);
+                margin-top: .25rem;
             }
-        }
-
-        .hero-stats .lbl {
-            color: var(--stone);
-            margin-top: .25rem;
-        }
 
         /* SECTION HEADER */
         .section {
@@ -644,6 +639,113 @@
             background: rgba(255,140,0,.04);
         }
 
+        .journey-card.journey-card--featured {
+            max-width: 780px;
+        }
+
+        .viaero-kpis {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.1);
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width:640px) {
+            .viaero-kpis {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .viaero-kpi {
+            background: var(--obsidian);
+            padding: .85rem .9rem;
+        }
+
+            .viaero-kpi .vk-val {
+                font-family: var(--font-display);
+                font-weight: 800;
+                font-size: 1.25rem;
+                color: var(--terminal);
+                letter-spacing: -.02em;
+                line-height: 1.1;
+            }
+
+            .viaero-kpi .vk-lbl {
+                color: var(--stone);
+                font-size: .62rem;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                margin-top: .35rem;
+                line-height: 1.35;
+            }
+
+        .viaero-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .viaero-tab {
+            background: rgba(255,255,255,.02);
+            border: 1px solid rgba(255,255,255,.14);
+            color: var(--stone);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            font-size: .64rem;
+            padding: .45rem .7rem;
+            cursor: pointer;
+            transition: border-color .2s, color .2s, background .2s;
+        }
+
+            .viaero-tab:hover {
+                border-color: rgba(255,140,0,.6);
+                color: var(--mercury);
+            }
+
+            .viaero-tab.active {
+                border-color: var(--terminal);
+                background: rgba(255,140,0,.14);
+                color: var(--terminal);
+            }
+
+        .viaero-panel {
+            display: none;
+        }
+
+            .viaero-panel.active {
+                display: block;
+            }
+
+            .viaero-panel .vp-context {
+                color: var(--stone);
+                font-size: .82rem;
+                line-height: 1.65;
+                margin-bottom: 1rem;
+                padding-left: .85rem;
+                border-left: 2px solid rgba(255,140,0,.5);
+            }
+
+            .viaero-panel .vp-meta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: .45rem;
+                margin-top: 1rem;
+            }
+
+            .viaero-panel .vp-chip {
+                font-size: .64rem;
+                letter-spacing: .1em;
+                text-transform: uppercase;
+                color: rgba(237,237,237,.78);
+                border: 1px solid rgba(255,255,255,.14);
+                padding: .2rem .55rem;
+                background: rgba(255,255,255,.02);
+            }
+
         .journey-card .top-row {
             display: flex;
             align-items: baseline;
@@ -772,17 +874,49 @@
             }
 
         /* SKILLS */
+        .skills-tiers {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5rem;
+        }
+
+        .skills-tier-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-bottom: 2rem;
+            padding-bottom: .85rem;
+            border-bottom: 1px solid rgba(255,255,255,.14);
+        }
+
+        .skills-tier-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--mercury);
+            letter-spacing: -.02em;
+        }
+
+        .skills-tier-hint {
+            color: var(--stone);
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
         .skills-list {
             display: flex;
             flex-direction: column;
-            gap: 3rem;
+            gap: 2.5rem;
         }
 
         .skill-group .sg-header {
             display: flex;
             align-items: center;
             gap: 1rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.1rem;
         }
 
             .skill-group .sg-header h3 {
@@ -810,52 +944,112 @@
 
         .skill-item {
             background: var(--obsidian);
-            padding: 1.25rem;
+            padding: 1.15rem 1.25rem;
             transition: background .2s;
             position: relative;
+            cursor: pointer;
+            outline: none;
         }
 
-            .skill-item:hover {
+            .skill-item:hover,
+            .skill-item.active {
                 background: rgba(255,255,255,.03);
+            }
+
+            .skill-item:focus-visible {
+                box-shadow: inset 0 0 0 1px var(--terminal);
             }
 
             .skill-item .top {
                 display: flex;
-                align-items: center;
+                align-items: flex-start;
                 justify-content: space-between;
+                gap: .75rem;
             }
 
             .skill-item .name {
                 color: var(--mercury);
                 font-weight: 500;
+                font-size: .92rem;
+                line-height: 1.35;
             }
 
-            .skill-item .dots {
+            .skill-item .top-right {
                 display: flex;
-                gap: .25rem;
+                align-items: center;
+                gap: .5rem;
+                flex-shrink: 0;
             }
 
-                .skill-item .dots span {
-                    width: .375rem;
-                    height: .375rem;
-                    border-radius: 50%;
-                    background: rgba(255,140,0,.7);
+            .skill-item .proof-badge {
+                font-family: var(--font-mono);
+                font-size: .6rem;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                color: rgba(255,140,0,.9);
+                border: 1px solid rgba(255,140,0,.32);
+                background: rgba(255,140,0,.06);
+                padding: .18rem .5rem;
+                white-space: nowrap;
+            }
+
+                .skill-item .proof-badge.badge-learning {
+                    color: var(--mercury);
+                    border-color: rgba(255,255,255,.25);
+                    background: rgba(255,255,255,.05);
+                }
+
+            .skill-item .expand-plus {
+                width: 1.35rem;
+                height: 1.35rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(255,255,255,.18);
+                color: var(--stone);
+                font-size: .85rem;
+                line-height: 1;
+                transition: border-color .2s, color .2s, transform .25s, background .2s;
+            }
+
+                .skill-item .expand-plus::before {
+                    content: '+';
+                }
+
+            .skill-item:hover .expand-plus,
+            .skill-item:focus-within .expand-plus,
+            .skill-item.active .expand-plus {
+                border-color: var(--terminal);
+                color: var(--terminal);
+                background: rgba(255,140,0,.1);
+            }
+
+                .skill-item.active .expand-plus::before,
+                .skill-item:hover .expand-plus::before {
+                    content: '−';
                 }
 
             .skill-item .proof {
-                color: var(--stone);
-                font-size: .72rem;
-                line-height: 1.5;
-                margin-top: .5rem;
-                max-height: 0;
+                color: rgba(237,237,237,.72);
+                font-size: .74rem;
+                line-height: 1.55;
+                margin-top: .55rem;
+                max-height: 1.55em;
+                white-space: nowrap;
                 overflow: hidden;
-                opacity: 0;
-                transition: max-height .3s, opacity .3s;
+                -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,.95) 26%, rgba(0,0,0,.35) 54%, rgba(0,0,0,0) 78%);
+                mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,.95) 26%, rgba(0,0,0,.35) 54%, rgba(0,0,0,0) 78%);
+                transition: max-height .32s ease, color .2s ease;
             }
 
-            .skill-item:hover .proof {
-                max-height: 6rem;
-                opacity: 1;
+            .skill-item:hover .proof,
+            .skill-item:focus-within .proof,
+            .skill-item.active .proof {
+                max-height: 9rem;
+                white-space: normal;
+                color: rgba(237,237,237,.88);
+                -webkit-mask-image: none;
+                mask-image: none;
             }
 
         /* PROJECTS */
@@ -1258,14 +1452,14 @@
                 <div class="hero-btns">
                     <a href="#journey" class="btn-primary mono-label">View My Journey</a>
                     <a href="mailto:komofili98@gmail.com" class="btn-secondary mono-label">Get In Touch</a>
-                    <a href="KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="btn-secondary mono-label">Download Resume</a>
+                    <a href="https://kofili98.github.io/Portfolio/KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="btn-secondary mono-label">Download Resume</a>
                 </div>
             </div>
         </div>
         <div class="container hero-stats">
-            <div><div class="val">27%</div><div class="lbl mono-label">Customer Retention Lift</div></div>
-            <div><div class="val">60%</div><div class="lbl mono-label">Inventory Anomaly Reduction</div></div>
-            <div><div class="val">$500K</div><div class="lbl mono-label">Net-New Recurring Revenue</div></div>
+            <div><div class="val">43% → 55%</div><div class="lbl mono-label">Port Retention Lift (4 Mo)</div></div>
+            <div><div class="val">~60%</div><div class="lbl mono-label">Lost-Inventory Reduction</div></div>
+            <div><div class="val">$500K</div><div class="lbl mono-label">Modeled IoT ARR Opportunity</div></div>
         </div>
     </section>
 
@@ -1337,6 +1531,7 @@
                     </div>
                 </div>
             </div>
+        </div>
     </section>
 
     <!-- JOURNEY -->
@@ -1373,7 +1568,7 @@
                 </ul>
             </article>
 
-            <article class="journey-card active">
+            <article class="journey-card journey-card--featured active">
                 <div class="top-row">
                     <span class="year">2022</span>
                     <span class="tag mono-label">Product</span>
@@ -1405,8 +1600,9 @@
                 <p class="evol">Managed operations, visitor safety, and facility logistics for high-traffic campus venues while establishing incident-reporting frameworks.</p>
                 <div class="evol-label mono-label">Key Achievements</div>
                 <ul class="evol">
-                    <li>Directed daily facility workflows and opening/closing procedures while coaching new staff.</li>
-                    <li>Standardized shift logging, giving directors visibility into recurring issues and driving policy refinements.</li>
+                    <li>Executed opening/closing procedures, building condition monitoring, and event setups across high-traffic campus spaces.</li>
+                    <li>Supervised and coached new Building Attendants, improving policy adherence and reducing operational errors.</li>
+                    <li>Logged detailed shift reports and incident summaries that surfaced recurring issues and informed policy updates.</li>
                 </ul>
             </article>
 
@@ -1419,12 +1615,13 @@
                 <div class="org">Purdue University · West Lafayette, IN · Feb 2019 – May 2022</div>
                 <div class="divider"></div>
                 <div class="evol-label mono-label">Impact Summary</div>
-                <p class="evol">Served as a key brand representative for Purdue University, managing high-volume customer interactions and using operational data to optimize visitor routes and resource management.</p>
+                <p class="evol">Served as the first point of contact for University Residences, guiding prospective students, families, educators, and returning alumni across campus housing, dining, and residential life while coordinating with Admissions, Housing &amp; Food Services, and campus offices.</p>
                 <div class="evol-label mono-label">Key Achievements</div>
                 <ul class="evol">
-                    <li>Analyzed visitor movement patterns and feedback to redesign campus tour routes, resolving congestion points.</li>
-                    <li>Built Excel-based tracking tools to monitor visitor traffic, enabling data-informed staffing decisions.</li>
-                    <li>Conducted tours for diverse audiences while mentoring incoming ambassadors on communication standards.</li>
+                    <li>Partnered with Admissions tour guides to separate academic and residential tours, expanding coverage from 5 residence halls and 3 dining courts to all 19 residence halls, 5 dining halls, gyms, and residential amenities.</li>
+                    <li>Maintained 4.5/5 satisfaction ratings across hundreds of annual tours by adapting storytelling in real time for student, family, educator, and alumni audiences.</li>
+                    <li>Built Excel dashboards tracking visit volume and staffing to improve leadership scheduling and resource allocation.</li>
+                    <li>Served on a 5-person training committee responsible for cohort planning, training, and mentoring new ambassadors.</li>
                 </ul>
             </article>
 
@@ -1440,9 +1637,9 @@
                 <p class="evol">Applied data analytics and engineering principles within a large-scale manufacturing environment to identify operational bottlenecks and digitize performance tracking.</p>
                 <div class="evol-label mono-label">Key Achievements</div>
                 <ul class="evol">
-                    <li>Mapped operational bottlenecks with plant engineers to digitize routine reporting, cutting manual workload by 20%.</li>
-                    <li>Built centralized performance tracking tools, accelerating leadership reaction time by 15%.</li>
-                    <li>Authored operational guidelines to streamline floor procedures and onboard new staff.</li>
+                    <li>Collaborated with engineering, production, and operations teams to identify bottlenecks and automate reporting workflows, reducing manual intervention by 20%.</li>
+                    <li>Built dashboards tracking production output, quality compliance, and operational KPIs, saving decision makers 3 hours weekly.</li>
+                    <li>Created technical documentation and SOPs supporting process standardization, quality objectives, and workforce training.</li>
                 </ul>
             </article>
 
@@ -1458,8 +1655,8 @@
                 <p class="evol">Facilitated hands-on technical problem solving, teamwork, and academic rigor for foundational engineering courses.</p>
                 <div class="evol-label mono-label">Key Achievements</div>
                 <ul class="evol">
-                    <li>Mentored student teams through early-stage engineering design challenges.</li>
-                    <li>Partnered with faculty on coursework grading and institutional compliance.</li>
+                    <li>Guided student teams through in-class engineering activities, assignments, and collaborative design challenges.</li>
+                    <li>Collaborated with Instructors, GTAs, and fellow UGTAs on weekly grading, classroom support, and FERPA compliance.</li>
                 </ul>
             </article>
         </div>
@@ -1483,242 +1680,436 @@
                     <span class="line"></span>
                     <span class="mono-label lbl">Competency Matrix</span>
                 </div>
-                <h2>The Tools I <span class="text-outline">Work With</span></h2>
+                <h2>Capabilities &amp; <span class="text-outline">Toolstack</span></h2>
             </div>
 
-            <div class="skills-list">
-                <div class="skill-group">
-                    <div class="sg-header">
-                        <h3 class="mono-label">Product Management</h3>
-                        <span class="line"></span>
+            <div class="skills-tiers">
+                <!-- TIER 1: CORE COMPETENCIES -->
+                <div class="skills-tier">
+                    <div class="skills-tier-head">
+                        <div class="skills-tier-title">Core Competencies</div>
+                        <div class="skills-tier-hint">Hover or tap + on any tile to read full proof</div>
                     </div>
 
-                    <div class="skill-grid">
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Product Strategy &amp; Roadmapping</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+                    <div class="skills-list">
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">Product Management</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Owned end-to-end strategy for broadband and IP services at Viaero Wireless.</p>
+
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Product Strategy &amp; Roadmapping</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Owned end-to-end B2B/B2C strategy across broadband, IP, VoIP (+18% TAM), eCommerce, and IoT portfolios.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Customer Discovery &amp; A/B Testing</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">85% → 70%</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Diagnosed checkout drop-off via funnel analysis and ran a 3-week A/B test cutting abandonment 15 points.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Technical PRDs, Agile &amp; UAT</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">12-Mo Rebuild</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Co-authored PRDs and user stories for an external vendor build, owning acceptance criteria UAT through launch.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Requirements &amp; Workflow Design</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">6 Stakeholders</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Reconciled conflicting supply chain, sales, marketing, and retail workflows into one validated inventory tool.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Go-to-Market (GTM) Enablement</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">30 Lines/Wk</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Managed SKU provisioning, promotional launches, and SharePoint GTM playbooks driving 30 new lines/week across a fiscal quater.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">UX Wireframing &amp; Storefront Ops</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · Web</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Co-designed new eCommerce page wireframes with marketing design and owned in-house front-end management post-launch.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Lifecycle Management</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">Data &amp; Analytics</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Managed products from discovery through validation and continuous deployment.</p>
+
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Financial &amp; ROI Modeling</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">$500K ARR</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built dynamic multi-vendor IoT models (AirIQ, OneStepGPS, Teltonika) comparing lease vs. month-8 payback ownership.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Executive KPI Dashboards</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">VP &amp; Marketing</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Automated warehouse → Excel VBA → QuickBase monthly dashboards tracking revenue by state/line and port retention.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Cohort &amp; Churn Analysis</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">17% Spike</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Diagnosed a 17% churn spike in months 30–32 of 36-month family contracts and designed a £1.39M holdout experiment.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Data Modeling &amp; ETL Pipelines</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">1.06M Rows</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Reconciled 1,067,371 retail transactions in DuckDB and normalized 603 Colorado providers in SQL Server 2025.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Statistical &amp; Hypothesis Testing</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">NC Birth · NLP</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Applied regression, t-tests, chi-square (p = 0.019), and 95% CI sensitivity analysis across public health and churn datasets.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Data Governance &amp; Hygiene</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">14 QA Rules</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built an in-database T-SQL Luhn validation engine surfacing 48.4% directory staleness and owned GA/FB data hygiene.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Technical PRDs &amp; User Stories</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">Business &amp; Leadership</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Co-authored comprehensive PRDs within an Agile framework.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Customer Discovery</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Cross-Functional Leadership</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">100+ Users</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Aligned supply chain, sales, marketing, retail, and engineering through showcases to cut lost requests ~60%.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Executive Alignment &amp; Reporting</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">CEO · QBRs</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Co-authored quarterly product update decks for the CEO and department heads covering active and pipeline bets.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Strategic Partnerships &amp; Co-Selling</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">80/20 Split</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Structured the regional AnyWhere Cams broadband bundle (80/20 channel split) and ClearSky SNA business case.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Process Improvement &amp; SOPs</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · Heineken</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Automated plant reporting at Heineken (-20% manual work, 3 hrs/wk saved) and authored onboarding SOPs across teams.</p>
+                                </div>
                             </div>
-                            <p class="proof">Drove discovery initiatives that lifted retention by 27%.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Go-to-Market (GTM) Strategy</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Built GTM playbooks and standardized onboarding for sales teams.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Requirements Gathering</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Led requirements from stakeholder intake through validated delivery.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">REST APIs</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Integrated REST APIs to retrieve, validate, and structure external data.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">User Experience (UX) Design</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Designed intuitive user experiences that improved engagement and satisfaction.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="skill-group">
-                    <div class="sg-header">
-                        <h3 class="mono-label">Data &amp; Analytics</h3>
-                        <span class="line"></span>
+                <!-- TIER 2: TECHNICAL & PLATFORM STACK -->
+                <div class="skills-tier">
+                    <div class="skills-tier-head">
+                        <div class="skills-tier-title">Technical &amp; Platform Stack</div>
+                        <div class="skills-tier-hint">Languages · BI · AI Workflow · Domain Systems</div>
                     </div>
 
-                    <div class="skill-grid">
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Data-Driven Decision-Making</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+                    <div class="skills-list">
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">Data, Code &amp; BI</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Translated analytics into product decisions across teams.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Data Modeling &amp; Pipelines</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Optimized relational data models, reducing anomalies by 60%.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">ROI Modeling</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Architected rigorous ROI models uncovering $500K in new revenue.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">KPI Dashboards</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Built executive-facing dashboards for VP of Sales and Head of Marketing.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Statistical Analysis</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Conducted regression, t-tests, and chi-square on healthcare datasets.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Python · SQL · R</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Core languages for analytics, modeling, and NLP projects.</p>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="skill-group">
-                    <div class="sg-header">
-                        <h3 class="mono-label">Business &amp; Leadership</h3>
-                        <span class="line"></span>
-                    </div>
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Python</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">ETL · MCP</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Engineered CMS NPI REST ingestion (pyodbc, Pytest), DuckDB retention pipelines, and a 9-tool MCP server.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">SQL (T-SQL · SQL Server · DuckDB)</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">SQL 2025 · DuckDB</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Wrote production DDL, OUTER APPLY flattening views, Luhn checksums, and 5-rule DuckDB exclusion waterfalls.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Excel &amp; VBA</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · $500K ROI</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Automated data-warehouse cleaning scripts, built ad-hoc pivot snapshots, and architected dynamic IoT pricing models.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">SSRS &amp; SQL Server Agent</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Provider Pipeline</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Deployed executive KPI dashboards, 5-tier staleness histograms, drill-through remediation queues, and automated CSV drops.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">REST &amp; GraphQL APIs</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">CMS · Shopify</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built fault-tolerant CMS NPI REST extractors with exponential backoff and read-only Shopify Admin API health checks.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">R &amp; RStudio</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">10K Reviews · R</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built reproducible NLP preprocessing, TF-IDF, logistic regression (83% acc), and LDA topic modeling pipelines.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Power BI</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge badge-learning">Learning</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Actively building self-directed enterprise BI and interactive dashboarding fluency alongside M.Sc. Data Analytics.</p>
+                                </div>
+                            </div>
+                        </div>
 
-                    <div class="skill-grid">
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Cross-functional Leadership</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">AI &amp; Developer Workflow</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Led supply chain, engineering, and commercial teams to launch tools.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Stakeholder Management</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Aligned executives, sales, and marketing on product health metrics.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Competitive Analysis</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Conducted deep market analysis to discover unmapped segments.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Compliance &amp; Quality Assurance</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Built centralized compliance knowledge repository on SharePoint.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Process Improvement</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Redesigned checkout flow, driving a 15% conversion increase.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Standard Operating Procedures</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Authored SOPs for process standardization and workforce training.</p>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="skill-group">
-                    <div class="sg-header">
-                        <h3 class="mono-label">Tools</h3>
-                        <span class="line"></span>
-                    </div>
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Claude &amp; MCP Agents</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Retention-MCP</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built a 9-tool read-only MCP server with a deterministic Claim Checker and used Claude for phase planning and test criteria.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Gemini &amp; GitHub Copilot</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">AI Build Loop</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Combined Gemini for core implementation and GitHub Copilot for IDE debugging across the Retention-MCP and Provider pipelines.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">GitHub · HTML · CSS · WordPress</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Portfolio · Web</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Migrated this portfolio from a Base44 prototype to a production GitHub codebase and stamp analytical runs with git SHA-256 manifests.</p>
+                                </div>
+                            </div>
+                        </div>
 
-                    <div class="skill-grid">
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Figma</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">Product, Ops &amp; GTM Platforms</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Design and prototyping for product interfaces.</p>
+
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">QuickBase</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Peak 113/Day</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built Viaero's cross-team inventory app (100+ users, -60% lost requests) and executive KPI reporting visualizations.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Figma &amp; Lucidchart</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · Flows</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Mapped cross-team inventory data pipelines in Lucidchart and collaborated on eCommerce page wireframes in Figma.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">HubSpot · GA · FB Event Manager</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · GTM</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Audited disconnected HubSpot campaigns, ran marketing segment analysis, and maintained clean import/export data pipelines.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">SharePoint</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · Hub</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Built Viaero's centralized product and compliance repository housing onboarding manuals, FAQs, and GTM playbooks.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">QuickBase</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+
+                        <div class="skill-group">
+                            <div class="sg-header">
+                                <h3 class="mono-label">Telecom, Domain &amp; Engineering Foundations</h3>
+                                <span class="line"></span>
                             </div>
-                            <p class="proof">Internal tool development and workflow automation.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Excel</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
+
+                            <div class="skill-grid">
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">Metaswitch · Zinier · IDI Billing</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Viaero · OSS/BSS</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Evaluated Metaswitch VoIP provisioning feasibility and designed IDI Billing + QuickBase data flows for Zinier field service.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">VertiGIS m4</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">100% Routes</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Co-led fiber division onboarding, migrating 100% of historic and planned routes through 2028 and ~75% of equipment templates.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">MATLAB &amp; Simulink</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Power Electronics</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Modeled DC-DC converters and 3-phase PWM inverters (within 1% analytical power balance) and designed a 0.3% THD LC filter.</p>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="top">
+                                        <span class="name">STM32 · Bare-Metal C · KiCad</span>
+                                        <div class="top-right">
+                                            <span class="proof-badge">Mod-U-Things</span>
+                                            <span class="expand-plus" aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof">Designed a 2-layer BQ25792 power-management PCB in KiCad and wrote STM32L0 RTC wake-up and ADC hat-detection firmware.</p>
+                                </div>
                             </div>
-                            <p class="proof">Advanced analysis, modeling, and reporting.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">GitHub</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Code development, version control, and collaboration.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">RStudio</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Statistical computing and NLP model development.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">MATLAB</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Engineering computation and signal processing.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">SharePoint</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Centralized product and compliance knowledge repository.</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="top">
-                                <span class="name">Claude</span>
-                                <span class="dots"><span></span><span></span><span></span></span>
-                            </div>
-                            <p class="proof">Connected repos to Claude for AI-powered project exploration.</p>
                         </div>
                     </div>
                 </div>
@@ -1792,9 +2183,9 @@
                                 <p class="desc">Retention analyses and LLM-generated reports frequently fail basic reproducibility checks because churn definitions are implicit, dirty records are dropped silently, and models hallucinate statistical conclusions. I built an auditable cohort retention and inferred churn pipeline over 1.06M retail transactions alongside an isolated Shopify Subscriptions GraphQL layer, exposing verified metrics through a read-only Model Context Protocol (MCP) server gated by a deterministic claim checker.</p>
                                 <div class="impact-label mono-label">Impact</div>
                                 <ul class="impact">
-                                    <li>Engineered a 5-rule DuckDB exclusions waterfall reconciling 1,067,371 raw rows to 776,577 clean records, verified across OS environments via SHA-256 run manifests and golden-hash invariant tests</li>
-                                    <li>Built a 7-tool read-only MCP server serving non-monotonic cohort retention, right-censored churn sensitivity tables, cadence-based at-risk customer flags, and live Shopify OAuth/GraphQL subscription audits</li>
-                                    <li>Implemented a 4-stage deterministic Claim Checker that extracts structured claims via schema-constrained LLM output, enforces sentence coverage recall, and gates publication on arithmetic and statistical method-validity rules</li>
+                                    <li>Engineered a 5-rule DuckDB exclusions ledger reconciling 1,067,371 raw rows to 776,577 clean records (flagging missing customer IDs at 22.0%), stamped with SHA-256 run manifests and git commit hashes</li>
+                                    <li>Built a 9-tool read-only MCP server and Claude agent quantifying inferred churn across five inactivity cutoffs (48.0%–62.6% with 95% CIs), controlling cohort truncation (30.5% vs. 11.5% narrowed to 25.3% vs. 11.3%), and isolating live Shopify Admin API health checks</li>
+                                    <li>Designed a stratified randomized-holdout reorder experiment (~162 customers/arm) for a 324-customer, £1.39M at-risk cohort, gated by a deterministic Claim Checker for arithmetic and methodological validity</li>
                                 </ul>
                             </div>
 
@@ -1825,9 +2216,9 @@
                                 <p class="desc">Traditional smart home systems can be expensive to expand or repair, often requiring users to replace entire devices to restore functionality or add new capabilities. I collaborated on a modular home automation system at Purdue University, developing embedded hardware and firmware capabilities that enabled interchangeable sensor modules to support motion detection, environmental monitoring, and home security.</p>
                                 <div class="impact-label mono-label">Impact</div>
                                 <ul class="impact">
-                                    <li>Developed hat-detection functionality to identify interchangeable hardware modules and support automatic peripheral initialization</li>
-                                    <li>Implemented and verified low-power operation, GPIO sensor input handling, and PIR motion detection</li>
-                                    <li>Designed for modularity, repairability, and battery-powered operation, with a one-week battery-life target</li>
+                                    <li>Designed a 2-layer power-management PCB in KiCad around a BQ25792 I2C charger/power-path IC switching between battery, USB, and wall-supply inputs</li>
+                                    <li>Built a component-level power budget, implemented STM32L0 bare-metal RTC wake-up firmware, and developed resistor-divider ADC hat detection for automatic module initialization</li>
+                                    <li>Verified subsystems in isolation before MCU integration; measured ~4 days battery life against the 1-week target and documented the circuit rework required to close the gap</li>
                                 </ul>
                             </div>
 
@@ -1840,38 +2231,38 @@
                 </article>
 
                 <!--
-    <article class="project-card">
-        <div class="pc-inner">
-            <div class="pc-top">
-                <span class="num">03</span>
-                <span class="tag mono-label">Natural Language Processing (NLP) / AI</span>
-            </div>
+                <article class="project-card">
+                    <div class="pc-inner">
+                        <div class="pc-top">
+                            <span class="num">03</span>
+                            <span class="tag mono-label">Natural Language Processing (NLP) / AI</span>
+                        </div>
 
-            <h3>IMDB Review Sentiment Analysis</h3>
+                        <h3>IMDB Review Sentiment Analysis</h3>
 
-            <div class="pc-head-bottom">
-                <div class="meta mono-label">AI Project · Claude, GitHub, R, NLP</div>
-                <div class="pc-hint mono-label">+ View Details</div>
-            </div>
+                        <div class="pc-head-bottom">
+                            <div class="meta mono-label">AI Project · Claude, GitHub, R, NLP</div>
+                            <div class="pc-hint mono-label">+ View Details</div>
+                        </div>
 
-            <div class="project-expand">
-                <div>
-                    <p class="desc">Organizations receive thousands of reviews daily, making manual sentiment analysis slow and inconsistent. I built an end-to-end NLP pipeline in R using TF-IDF feature engineering and supervised ML, then connected the repo to Claude for interactive, AI-assisted sentiment exploration.</p>
-                    <div class="impact-label mono-label">Impact</div>
-                    <ul class="impact">
-                        <li>Automated NLP pipeline for large-scale text classification</li>
-                        <li>Integrated GitHub with Claude to demonstrate AI-assisted analysis workflows</li>
-                        <li>Applied feature engineering and ML to improve categorization efficiency</li>
-                    </ul>
-                </div>
+                        <div class="project-expand">
+                            <div>
+                                <p class="desc">Organizations receive thousands of reviews daily, making manual sentiment analysis slow and inconsistent. I built an end-to-end NLP pipeline in R using TF-IDF feature engineering and supervised ML, then connected the repo to Claude for interactive, AI-assisted sentiment exploration.</p>
+                                <div class="impact-label mono-label">Impact</div>
+                                <ul class="impact">
+                                    <li>Automated NLP pipeline for large-scale text classification</li>
+                                    <li>Integrated GitHub with Claude to demonstrate AI-assisted analysis workflows</li>
+                                    <li>Applied feature engineering and ML to improve categorization efficiency</li>
+                                </ul>
+                            </div>
 
-                <div class="pc-media">
-                    <img src="https://kofili98.github.io/Portfolio/image/IMDB_Sentiment_Analysis.jpg" alt="Review sentiment word cloud" />
-                    <div class="pc-caption">Word cloud showing the major indicators of review sentiment.</div>
-                </div>
-            </div>
-        </div>
-    </article>-->
+                            <div class="pc-media">
+                                <img src="https://kofili98.github.io/Portfolio/image/IMDB_Sentiment_Analysis.jpg" alt="Review sentiment word cloud" />
+                                <div class="pc-caption">Word cloud showing the major indicators of review sentiment.</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>-->
                 <article class="project-card">
                     <div class="pc-inner">
                         <div class="pc-top">
@@ -1891,9 +2282,9 @@
                                 <p class="desc">Public health datasets contain thousands of observations, making it hard to quickly identify maternal factors tied to infant health outcomes. I ran exploratory analysis and hypothesis testing in R on the North Carolina Birth Records dataset to evaluate maternal smoking, marital status, and age against birth weight.</p>
                                 <div class="impact-label mono-label">Impact</div>
                                 <ul class="impact">
-                                    <li>Analyzed 1,000+ birth records using R and Excel</li>
-                                    <li>Identified maternal smoking as a statistically significant predictor of lower birth weight (p = 0.019)</li>
-                                    <li>Produced executive-ready visualizations translating findings into healthcare insights</li>
+                                    <li>Filtered state birth records in R to ~1,000 complete records and ran regression, t-tests, and chi-square tests in Excel</li>
+                                    <li>Found infants of non-smoking mothers weighed ~0.32 lbs more on average (p = 0.019) and marital status was significantly associated with birth outcomes (p &lt; 0.001), while documenting weak regression fit and self-reported limits</li>
+                                    <li>Translated findings into healthcare stakeholder recommendations for expanded smoking cessation, prenatal care access, and support programs for young mothers</li>
                                 </ul>
                             </div>
 
@@ -1931,7 +2322,7 @@
                             </div>
 
                             <div class="pc-media">
-                                <img src="https://kofili98.github.io/Portfolio/image/PowerElectronics_3Phase_Currents.jpg" alt="Provider data pipeline results" />
+                                <img src="https://kofili98.github.io/Portfolio/image/PowerElectronics_3Phase_Currents.jpg" alt="Balanced 3-phase currents from PWM inverter" />
                                 <div class="pc-caption">Balanced 3-phase currents from a 30 kHz sine-triangle PWM inverter driving an RL load.</div>
                             </div>
                         </div>
@@ -2008,7 +2399,7 @@
                     <div class="c-lbl mono-label">LinkedIn</div>
                     <div class="c-val">linkedin.com/in/kofili</div>
                 </a>
-                <a href="KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="contact-card">
+                <a href="https://kofili98.github.io/Portfolio/KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="contact-card">
                     <div class="icon">↓</div>
                     <div class="c-lbl mono-label">Resume</div>
                     <div class="c-val">Download PDF</div>
@@ -2017,7 +2408,7 @@
 
             <div class="contact-bottom">
                 <div class="name">Kenechukwu Ofili<span>.</span></div>
-                <div class="mono-label copy">© 2025 Kenechukwu Ofili. All rights reserved.</div>
+                <div class="mono-label copy">© 2026 Kenechukwu Ofili. All rights reserved.</div>
             </div>
         </div>
     </footer>
@@ -2026,16 +2417,16 @@
 // Nav scroll state
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', function() {
-          nav.classList.toggle('scrolled', window.scrollY > 40);
+                  nav.classList.toggle('scrolled', window.scrollY > 40);
 });
 
 // Hero parallax
 const heroTitle = document.getElementById('heroTitle');
 window.addEventListener('mousemove', function(e) {
-          var w = window.innerWidth, h = window.innerHeight;
-          var x = (e.clientX / w - 0.5) * -30;
-          var y = (e.clientY / h - 0.5) * -20;
-          heroTitle.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+                  var w = window.innerWidth, h = window.innerHeight;
+                  var x = (e.clientX / w - 0.5) * -30;
+                  var y = (e.clientY / h - 0.5) * -20;
+                  heroTitle.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
 });
 
 // Journey carousel
@@ -2047,62 +2438,62 @@ var count = document.getElementById('journeyCount');
 var active = 0;
 
 cards.forEach(function(card, index) {
-          if (card.querySelector('h3') && card.querySelector('h3').textContent.trim() === 'Product Manager') {
-            active = index;
-          }
+                  if (card.querySelector('h3') && card.querySelector('h3').textContent.trim() === 'Product Manager') {
+                    active = index;
+                  }
 });
 
 var seenYears = [];
 cards.forEach(function(card) {
-          var year = card.querySelector('.year').textContent;
-          if (seenYears.indexOf(year) === -1) seenYears.push(year);
+                  var year = card.querySelector('.year').textContent;
+                  if (seenYears.indexOf(year) === -1) seenYears.push(year);
 });
 seenYears.sort(function(a, b) { return Number(b) - Number(a); });
 seenYears.forEach(function(year) {
-          var btn = document.createElement('button');
-          btn.textContent = year;
-          btn.addEventListener('click', function() {
-            for (var i = 0; i < cards.length; i++) {
-              if (cards[i].querySelector('.year').textContent === year) {
-                scrollToIndex(i);
-                break;
-              }
-            }
-          });
-          anchors.appendChild(btn);
+                  var btn = document.createElement('button');
+                  btn.textContent = year;
+                  btn.addEventListener('click', function() {
+                    for (var i = 0; i < cards.length; i++) {
+                      if (cards[i].querySelector('.year').textContent === year) {
+                        scrollToIndex(i);
+                        break;
+                      }
+                    }
+                  });
+                  anchors.appendChild(btn);
 });
 
 function scrollToIndex(i) {
-          active = Math.max(0, Math.min(cards.length - 1, i));
-          scrollToCard(cards[active], 'smooth');
-          updateActive();
+                  active = Math.max(0, Math.min(cards.length - 1, i));
+                  scrollToCard(cards[active], 'smooth');
+                  updateActive();
 }
 
 function scrollToCard(card, behavior) {
-          var scrollerLeft = scroller.getBoundingClientRect().left;
-          var cardLeft = card.getBoundingClientRect().left - scrollerLeft + scroller.scrollLeft;
-          var left = cardLeft - (scroller.clientWidth - card.clientWidth) / 2;
-          scroller.scrollTo({ left: left, behavior: behavior });
+                  var scrollerLeft = scroller.getBoundingClientRect().left;
+                  var cardLeft = card.getBoundingClientRect().left - scrollerLeft + scroller.scrollLeft;
+                  var left = cardLeft - (scroller.clientWidth - card.clientWidth) / 2;
+                  scroller.scrollTo({ left: left, behavior: behavior });
 }
 
 function updateActive() {
-          cards.forEach(function(c, i) { c.classList.toggle('active', i === active); });
-          var anchorsBtns = anchors.querySelectorAll('button');
-          var activeYear = cards[active].querySelector('.year').textContent;
-          anchorsBtns.forEach(function(b, i) { b.classList.toggle('active', seenYears[i] === activeYear); });
-          progressBar.style.width = (((active + 1) / cards.length) * 100) + '%';
-          count.textContent = String(active + 1).padStart(2, '0') + '/' + String(cards.length).padStart(2, '0');
+                  cards.forEach(function(c, i) { c.classList.toggle('active', i === active); });
+                  var anchorsBtns = anchors.querySelectorAll('button');
+                  var activeYear = cards[active].querySelector('.year').textContent;
+                  anchorsBtns.forEach(function(b, i) { b.classList.toggle('active', seenYears[i] === activeYear); });
+                  progressBar.style.width = (((active + 1) / cards.length) * 100) + '%';
+                  count.textContent = String(active + 1).padStart(2, '0') + '/' + String(cards.length).padStart(2, '0');
 }
 
 scroller.addEventListener('scroll', function() {
-          var center = scroller.scrollLeft + scroller.clientWidth / 2;
-          var closest = 0, min = Infinity;
-          cards.forEach(function(c, i) {
-            var mid = c.offsetLeft + c.offsetWidth / 2;
-            var d = Math.abs(mid - center);
-            if (d < min) { min = d; closest = i; }
-          });
-          if (closest !== active) { active = closest; updateActive(); }
+                  var center = scroller.scrollLeft + scroller.clientWidth / 2;
+                  var closest = 0, min = Infinity;
+                  cards.forEach(function(c, i) {
+                    var mid = c.offsetLeft + c.offsetWidth / 2;
+                    var d = Math.abs(mid - center);
+                    if (d < min) { min = d; closest = i; }
+                  });
+                  if (closest !== active) { active = closest; updateActive(); }
 });
 
 document.getElementById('prevBtn').addEventListener('click', function() { scrollToIndex(active - 1); });
@@ -2111,20 +2502,55 @@ updateActive();
 scrollToCard(cards[active], 'auto');
 
 document.querySelectorAll('.field-note-toggle').forEach(function(toggle) {
-          toggle.addEventListener('click', function() {
-            var note = toggle.closest('.field-note');
-            var isExpanded = note.classList.toggle('active');
-            toggle.setAttribute('aria-expanded', String(isExpanded));
-          });
+                  toggle.addEventListener('click', function() {
+                    var note = toggle.closest('.field-note');
+                    var isExpanded = note.classList.toggle('active');
+                    toggle.setAttribute('aria-expanded', String(isExpanded));
+                  });
+});
+
+// Viaero Wireless interactive initiative tabs
+document.querySelectorAll('.viaero-tab').forEach(function(tab) {
+                  tab.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var target = tab.getAttribute('data-vtab');
+                    var card = tab.closest('.journey-card');
+                    card.querySelectorAll('.viaero-tab').forEach(function(t) {
+                      var isCurrent = t === tab;
+                      t.classList.toggle('active', isCurrent);
+                      t.setAttribute('aria-selected', String(isCurrent));
+                    });
+                    card.querySelectorAll('.viaero-panel').forEach(function(panel) {
+                      panel.classList.toggle('active', panel.getAttribute('data-vpanel') === target);
+                    });
+                  });
+});
+
+// Tap/keyboard toggle for skill proof preview expansion
+document.querySelectorAll('.skill-item').forEach(function(item) {
+                  item.setAttribute('tabindex', '0');
+                  item.setAttribute('role', 'button');
+                  item.setAttribute('aria-expanded', 'false');
+                  function toggleSkill() {
+                    var expanded = item.classList.toggle('active');
+                    item.setAttribute('aria-expanded', String(expanded));
+                  }
+                  item.addEventListener('click', toggleSkill);
+                  item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleSkill();
+                    }
+                  });
 });
 
 // Mobile tap-to-expand for project cards
 document.querySelectorAll('.project-card').forEach(function(card) {
-          card.addEventListener('click', function() {
-            if (window.innerWidth <= 768) {
-              card.classList.toggle('active');
-            }
-          });
+                  card.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                      card.classList.toggle('active');
+                    }
+                  });
 });
     </script>
 
