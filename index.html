@@ -1470,7 +1470,7 @@
                 <div class="hero-btns">
                     <a href="#journey" class="btn-primary mono-label">View My Journey</a>
                     <a href="mailto:komofili98@gmail.com" class="btn-secondary mono-label">Get In Touch</a>
-                    <a href="https://kofili98.github.io/Portfolio/KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="btn-secondary mono-label">Download Resume</a>
+                    <a href="https://kofili98.github.io/Portfolio/docs/KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="btn-secondary mono-label">Download Resume</a>
                 </div>
             </div>
         </div>
@@ -2338,10 +2338,45 @@
                     </div>
                 </article>
 
+                <!-- -->
                 <article class="project-card">
                     <div class="pc-inner">
                         <div class="pc-top">
                             <span class="num">03</span>
+                            <span class="tag mono-label">Natural Language Processing (NLP) / Open Models / AI Systems</span>
+                        </div>
+
+                        <h3>Open-Model Sentiment Analysis &amp; GPU Inference Benchmark</h3>
+
+                        <div class="pc-head-bottom">
+                            <div class="meta mono-label">Open-Model Evaluation &amp; Serving · Python, PyTorch, Hugging Face, FastAPI, Ollama, vLLM, scikit-learn, Google Colab (T4)</div>
+                            <div class="pc-hint mono-label">+ View Details</div>
+                        </div>
+
+                        <div class="project-expand">
+                            <div>
+                                <p class="desc">Upgrading a classical NLP pipeline to open-source AI models often fails on hidden data leakage, silent context truncation, or misleading serving benchmarks. I modernized an earlier R-based IMDB sentiment repo into a reproducible 3-tier Python benchmark on a frozen 50,000-review split, comparing leak-free TF-IDF Logistic Regression, fine-tuned FP16 DistilBERT, and zero-shot Qwen2.5-3B across FastAPI, Ollama, and vLLM on a single Tesla T4 GPU—paired with an Open-Model Readiness Checklist and DevEx Friction Log.</p>
+                                <div class="impact-label mono-label">Impact</div>
+                                <ul class="impact">
+                                    <li>Eliminated TF-IDF train/test leakage from an earlier R baseline (88.4%) on a frozen 72/8/20 split (36k/4k/10k), reaching 90.49% CPU baseline accuracy (0.9652 ROC-AUC, 1.15 ms P50) and 91.69% 2-seed average accuracy with FP16 DistilBERT (0.9758 ROC-AUC, 1.68 GB peak VRAM)</li>
+                                    <li>Audited token lengths and 7 LDA topics, uncovering that 40.80% of reviews exceed 256 tokens—DistilBERT beat TF-IDF by +3.0 pp on reviews &le;200 words (93.2%–94.1%) but dropped to 85.85% on reviews &gt;350 words (&minus;5.62 pp vs. TF-IDF) due to truncation</li>
+                                    <li>Benchmarked FastAPI, Ollama (4-bit GGUF, 2.14 GB VRAM), and vLLM (FP16, 13.09 GB VRAM) across concurrency 1–16 on the same T4 (16 GB GDDR6 / 15.0 GiB usable): DistilBERT peaked at 120.5 req/s (4x faster than 3B LLMs), while Ollama led at c=1–4 on prefill-bound 1-token classification before vLLM scaled 6.86x to 30.19 req/s at c=8 and cut P50 latency by 42% at c=16 (369.2 ms vs. 639.6 ms)</li>
+                                    <li>Authored a checkpoint-level Open-Model Readiness Checklist (flagging Qwen2.5-3B-Instruct's non-commercial Qwen Research License vs. Apache 2.0 Qwen2.5-1.5B/7B) and a 7-item DevEx Friction Log covering CUDA 13.0 / transformers v5 drift, Colab Ollama setup, and strict vs. lenient label-format parsing</li>
+                                </ul>
+                            </div>
+
+                            <div class="pc-media">
+                                <img src="https://kofili98.github.io/Portfolio/image/AccVsGPUTradeOffs.jpeg" alt="Open-model sentiment truncation and Tesla T4 serving concurrency benchmark" />
+                                <div class="pc-caption">Tesla T4 serving throughput &amp; latency scaling (FastAPI vs. Ollama vs. vLLM) alongside DistilBERT's 256-token truncation drop on long reviews.</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="pc-inner">
+                        <div class="pc-top">
+                            <span class="num">04</span>
                             <span class="tag mono-label">IoT / Hardware</span>
                         </div>
 
@@ -2371,43 +2406,10 @@
                     </div>
                 </article>
 
-                <!--
                 <article class="project-card">
                     <div class="pc-inner">
                         <div class="pc-top">
-                            <span class="num">03</span>
-                            <span class="tag mono-label">Natural Language Processing (NLP) / AI</span>
-                        </div>
-
-                        <h3>IMDB Review Sentiment Analysis</h3>
-
-                        <div class="pc-head-bottom">
-                            <div class="meta mono-label">AI Project · Claude, GitHub, R, NLP</div>
-                            <div class="pc-hint mono-label">+ View Details</div>
-                        </div>
-
-                        <div class="project-expand">
-                            <div>
-                                <p class="desc">Organizations receive thousands of reviews daily, making manual sentiment analysis slow and inconsistent. I built an end-to-end NLP pipeline in R using TF-IDF feature engineering and supervised ML, then connected the repo to Claude for interactive, AI-assisted sentiment exploration.</p>
-                                <div class="impact-label mono-label">Impact</div>
-                                <ul class="impact">
-                                    <li>Automated NLP pipeline for large-scale text classification</li>
-                                    <li>Integrated GitHub with Claude to demonstrate AI-assisted analysis workflows</li>
-                                    <li>Applied feature engineering and ML to improve categorization efficiency</li>
-                                </ul>
-                            </div>
-
-                            <div class="pc-media">
-                                <img src="https://kofili98.github.io/Portfolio/image/IMDB_Sentiment_Analysis.jpg" alt="Review sentiment word cloud" />
-                                <div class="pc-caption">Word cloud showing the major indicators of review sentiment.</div>
-                            </div>
-                        </div>
-                    </div>
-                </article>-->
-                <article class="project-card">
-                    <div class="pc-inner">
-                        <div class="pc-top">
-                            <span class="num">04</span>
+                            <span class="num">05</span>
                             <span class="tag mono-label">Data Analytics</span>
                         </div>
 
@@ -2440,7 +2442,7 @@
                 <article class="project-card">
                     <div class="pc-inner">
                         <div class="pc-top">
-                            <span class="num">05</span>
+                            <span class="num">06</span>
                             <span class="tag mono-label">Power Electronics</span>
                         </div>
 
@@ -2540,7 +2542,7 @@
                     <div class="c-lbl mono-label">LinkedIn</div>
                     <div class="c-val">linkedin.com/in/kofili</div>
                 </a>
-                <a href="https://kofili98.github.io/Portfolio/KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="contact-card">
+                <a href="https://kofili98.github.io/Portfolio/docs/KenechukwuOfili_Resume_Portfolio.pdf" target="_blank" class="contact-card">
                     <div class="icon">↓</div>
                     <div class="c-lbl mono-label">Resume</div>
                     <div class="c-val">Download PDF</div>
@@ -2558,16 +2560,16 @@
 // Nav scroll state
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', function() {
-                          nav.classList.toggle('scrolled', window.scrollY > 40);
+                                          nav.classList.toggle('scrolled', window.scrollY > 40);
 });
 
 // Hero parallax
 const heroTitle = document.getElementById('heroTitle');
 window.addEventListener('mousemove', function(e) {
-                          var w = window.innerWidth, h = window.innerHeight;
-                          var x = (e.clientX / w - 0.5) * -30;
-                          var y = (e.clientY / h - 0.5) * -20;
-                          heroTitle.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+                                          var w = window.innerWidth, h = window.innerHeight;
+                                          var x = (e.clientX / w - 0.5) * -30;
+                                          var y = (e.clientY / h - 0.5) * -20;
+                                          heroTitle.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
 });
 
 // Journey carousel
@@ -2579,62 +2581,62 @@ var count = document.getElementById('journeyCount');
 var active = 0;
 
 cards.forEach(function(card, index) {
-                          if (card.querySelector('h3') && card.querySelector('h3').textContent.trim() === 'Product Manager') {
-                            active = index;
-                          }
+                                          if (card.querySelector('h3') && card.querySelector('h3').textContent.trim() === 'Product Manager') {
+                                            active = index;
+                                          }
 });
 
 var seenYears = [];
 cards.forEach(function(card) {
-                          var year = card.querySelector('.year').textContent;
-                          if (seenYears.indexOf(year) === -1) seenYears.push(year);
+                                          var year = card.querySelector('.year').textContent;
+                                          if (seenYears.indexOf(year) === -1) seenYears.push(year);
 });
 seenYears.sort(function(a, b) { return Number(b) - Number(a); });
 seenYears.forEach(function(year) {
-                          var btn = document.createElement('button');
-                          btn.textContent = year;
-                          btn.addEventListener('click', function() {
-                            for (var i = 0; i < cards.length; i++) {
-                              if (cards[i].querySelector('.year').textContent === year) {
-                                scrollToIndex(i);
-                                break;
-                              }
-                            }
-                          });
-                          anchors.appendChild(btn);
+                                          var btn = document.createElement('button');
+                                          btn.textContent = year;
+                                          btn.addEventListener('click', function() {
+                                            for (var i = 0; i < cards.length; i++) {
+                                              if (cards[i].querySelector('.year').textContent === year) {
+                                                scrollToIndex(i);
+                                                break;
+                                              }
+                                            }
+                                          });
+                                          anchors.appendChild(btn);
 });
 
 function scrollToIndex(i) {
-                          active = Math.max(0, Math.min(cards.length - 1, i));
-                          scrollToCard(cards[active], 'smooth');
-                          updateActive();
+                                          active = Math.max(0, Math.min(cards.length - 1, i));
+                                          scrollToCard(cards[active], 'smooth');
+                                          updateActive();
 }
 
 function scrollToCard(card, behavior) {
-                          var scrollerLeft = scroller.getBoundingClientRect().left;
-                          var cardLeft = card.getBoundingClientRect().left - scrollerLeft + scroller.scrollLeft;
-                          var left = cardLeft - (scroller.clientWidth - card.clientWidth) / 2;
-                          scroller.scrollTo({ left: left, behavior: behavior });
+                                          var scrollerLeft = scroller.getBoundingClientRect().left;
+                                          var cardLeft = card.getBoundingClientRect().left - scrollerLeft + scroller.scrollLeft;
+                                          var left = cardLeft - (scroller.clientWidth - card.clientWidth) / 2;
+                                          scroller.scrollTo({ left: left, behavior: behavior });
 }
 
 function updateActive() {
-                          cards.forEach(function(c, i) { c.classList.toggle('active', i === active); });
-                          var anchorsBtns = anchors.querySelectorAll('button');
-                          var activeYear = cards[active].querySelector('.year').textContent;
-                          anchorsBtns.forEach(function(b, i) { b.classList.toggle('active', seenYears[i] === activeYear); });
-                          progressBar.style.width = (((active + 1) / cards.length) * 100) + '%';
-                          count.textContent = String(active + 1).padStart(2, '0') + '/' + String(cards.length).padStart(2, '0');
+                                          cards.forEach(function(c, i) { c.classList.toggle('active', i === active); });
+                                          var anchorsBtns = anchors.querySelectorAll('button');
+                                          var activeYear = cards[active].querySelector('.year').textContent;
+                                          anchorsBtns.forEach(function(b, i) { b.classList.toggle('active', seenYears[i] === activeYear); });
+                                          progressBar.style.width = (((active + 1) / cards.length) * 100) + '%';
+                                          count.textContent = String(active + 1).padStart(2, '0') + '/' + String(cards.length).padStart(2, '0');
 }
 
 scroller.addEventListener('scroll', function() {
-                          var center = scroller.scrollLeft + scroller.clientWidth / 2;
-                          var closest = 0, min = Infinity;
-                          cards.forEach(function(c, i) {
-                            var mid = c.offsetLeft + c.offsetWidth / 2;
-                            var d = Math.abs(mid - center);
-                            if (d < min) { min = d; closest = i; }
-                          });
-                          if (closest !== active) { active = closest; updateActive(); }
+                                          var center = scroller.scrollLeft + scroller.clientWidth / 2;
+                                          var closest = 0, min = Infinity;
+                                          cards.forEach(function(c, i) {
+                                            var mid = c.offsetLeft + c.offsetWidth / 2;
+                                            var d = Math.abs(mid - center);
+                                            if (d < min) { min = d; closest = i; }
+                                          });
+                                          if (closest !== active) { active = closest; updateActive(); }
 });
 
 document.getElementById('prevBtn').addEventListener('click', function() { scrollToIndex(active - 1); });
@@ -2643,55 +2645,55 @@ updateActive();
 scrollToCard(cards[active], 'auto');
 
 document.querySelectorAll('.field-note-toggle').forEach(function(toggle) {
-                          toggle.addEventListener('click', function() {
-                            var note = toggle.closest('.field-note');
-                            var isExpanded = note.classList.toggle('active');
-                            toggle.setAttribute('aria-expanded', String(isExpanded));
-                          });
+                                          toggle.addEventListener('click', function() {
+                                            var note = toggle.closest('.field-note');
+                                            var isExpanded = note.classList.toggle('active');
+                                            toggle.setAttribute('aria-expanded', String(isExpanded));
+                                          });
 });
 
 // Viaero Wireless interactive initiative tabs
 document.querySelectorAll('.viaero-tab').forEach(function(tab) {
-                          tab.addEventListener('click', function(e) {
-                            e.stopPropagation();
-                            var target = tab.getAttribute('data-vtab');
-                            var card = tab.closest('.journey-card');
-                            card.querySelectorAll('.viaero-tab').forEach(function(t) {
-                              var isCurrent = t === tab;
-                              t.classList.toggle('active', isCurrent);
-                              t.setAttribute('aria-selected', String(isCurrent));
-                            });
-                            card.querySelectorAll('.viaero-panel').forEach(function(panel) {
-                              panel.classList.toggle('active', panel.getAttribute('data-vpanel') === target);
-                            });
-                          });
+                                          tab.addEventListener('click', function(e) {
+                                            e.stopPropagation();
+                                            var target = tab.getAttribute('data-vtab');
+                                            var card = tab.closest('.journey-card');
+                                            card.querySelectorAll('.viaero-tab').forEach(function(t) {
+                                              var isCurrent = t === tab;
+                                              t.classList.toggle('active', isCurrent);
+                                              t.setAttribute('aria-selected', String(isCurrent));
+                                            });
+                                            card.querySelectorAll('.viaero-panel').forEach(function(panel) {
+                                              panel.classList.toggle('active', panel.getAttribute('data-vpanel') === target);
+                                            });
+                                          });
 });
 
 // Tap/keyboard toggle for skill proof preview expansion
 document.querySelectorAll('.skill-item').forEach(function(item) {
-                          item.setAttribute('tabindex', '0');
-                          item.setAttribute('role', 'button');
-                          item.setAttribute('aria-expanded', 'false');
-                          function toggleSkill() {
-                            var expanded = item.classList.toggle('active');
-                            item.setAttribute('aria-expanded', String(expanded));
-                          }
-                          item.addEventListener('click', toggleSkill);
-                          item.addEventListener('keydown', function(e) {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              toggleSkill();
-                            }
-                          });
+                                          item.setAttribute('tabindex', '0');
+                                          item.setAttribute('role', 'button');
+                                          item.setAttribute('aria-expanded', 'false');
+                                          function toggleSkill() {
+                                            var expanded = item.classList.toggle('active');
+                                            item.setAttribute('aria-expanded', String(expanded));
+                                          }
+                                          item.addEventListener('click', toggleSkill);
+                                          item.addEventListener('keydown', function(e) {
+                                            if (e.key === 'Enter' || e.key === ' ') {
+                                              e.preventDefault();
+                                              toggleSkill();
+                                            }
+                                          });
 });
 
 // Mobile tap-to-expand for project cards
 document.querySelectorAll('.project-card').forEach(function(card) {
-                          card.addEventListener('click', function() {
-                            if (window.innerWidth <= 768) {
-                              card.classList.toggle('active');
-                            }
-                          });
+                                          card.addEventListener('click', function() {
+                                            if (window.innerWidth <= 768) {
+                                              card.classList.toggle('active');
+                                            }
+                                          });
 });
     </script>
 
